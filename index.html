@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NotasPro — Calculadora de Calificaciones</title>
+  <meta name="description" content="Calcula y gestiona tus calificaciones escolares con un diseño moderno." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="bg-glow-2"></div>
+
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">📊</span>
+        <div>
+          <h1>Notas<span>Pro</span></h1>
+          <p>Tu promedio, claro y simple</p>
+        </div>
+      </div>
+      <button id="themeToggle" class="icon-btn" title="Cambiar tema">🌙</button>
+    </header>
+
+    <!-- Main Grid -->
+    <div class="main-grid">
+      <!-- Left: Result Card -->
+      <section class="result-panel">
+        <div class="circle-wrap">
+          <svg class="circle-svg" viewBox="0 0 120 120">
+            <circle class="circle-bg" cx="60" cy="60" r="52" />
+            <circle class="circle-progress" id="circleProgress" cx="60" cy="60" r="52" />
+          </svg>
+          <div class="circle-content">
+            <span class="circle-value" id="promedio">—</span>
+            <span class="circle-label">Promedio</span>
+          </div>
+        </div>
+
+        <div class="status-badge" id="statusBadge">
+          <span id="statusText">Sin datos</span>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat">
+            <span class="stat-value" id="totalMaterias">0</span>
+            <span class="stat-label">Materias</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="pesoUsado">0%</span>
+            <span class="stat-label">Peso usado</span>
+          </div>
+        </div>
+
+        <p class="motivation" id="motivation"></p>
+      </section>
+
+      <!-- Right: Form + List -->
+      <section class="content-panel">
+        <!-- Config -->
+        <div class="config-bar">
+          <div class="config-item">
+            <label>Escala</label>
+            <select id="escala">
+              <option value="10">0 — 10</option>
+              <option value="100">0 — 100</option>
+              <option value="5">0 — 5</option>
+            </select>
+          </div>
+          <div class="config-item">
+            <label>Mín. aprobar</label>
+            <input type="number" id="minimo" value="6" min="0" step="0.1" />
+          </div>
+        </div>
+
+        <!-- Add form -->
+        <div class="add-form">
+          <input type="text" id="nombreInput" placeholder="Nombre de la materia..." maxlength="40" />
+          <input type="number" id="notaInput" placeholder="Nota" min="0" step="0.1" />
+          <input type="number" id="pesoInput" placeholder="Peso %" min="0" max="100" step="1" />
+          <button id="btnAdd" class="btn-add">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Subjects list -->
+        <div class="subjects-header">
+          <h2>Materias</h2>
+          <button id="btnClear" class="text-btn">Limpiar todo</button>
+        </div>
+
+        <div class="subjects-list" id="subjectsList">
+          <div class="empty-state" id="emptyState">
+            <span>📝</span>
+            <p>Agrega tu primera materia</p>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions">
+          <button id="btnExample" class="btn-ghost">Cargar ejemplo</button>
+          <button id="btnCalc" class="btn-primary">Calcular promedio</button>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <p>Hecho para estudiantes · Listo para GitHub</p>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
